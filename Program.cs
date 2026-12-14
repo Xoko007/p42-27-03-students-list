@@ -1,10 +1,7 @@
-using System.Globalization;
 
 class Program
 {
-    // Добавьте студенту s все оценки из массива scores.
-    // Используйте метод s.AddScore(...). Проверять диапазон 0–100 не нужно:
-    // это уже делает класс Student (неверные оценки он не примет).
+
     static void AddScores(Student s, int[] scores)
     {
         for (int i = 0; i < scores.Length; i++)
@@ -13,9 +10,7 @@ class Program
         }
     }
 
-    // Верните строку списка: "<номер>. <имя>: <средний балл, округлённый до 0,1>".
-    // Если у студента нет оценок: "<номер>. <имя>: нет оценок".
-    // Пример: FormatLine(1, студент Сериков Дамир с оценками 72, 65, 80) → "1. Сериков Дамир: 72,3"
+ 
     static string FormatLine(int number, Student s)
     {
         if (!s.HasScores)
@@ -25,7 +20,7 @@ class Program
         return $"{number}. {s.Name}: {Math.Round(s.Average, 1)}";
     }
 
-    // Выведите весь список группы: по одной строке FormatLine на студента, нумерация с 1.
+
     static void PrintList(Student[] group)
     {
         for (int i = 0; i < group.Length; i++)
@@ -37,7 +32,7 @@ class Program
     static void Main()
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
-        CultureInfo.CurrentCulture = new CultureInfo("ru-RU"); // дробная часть через запятую
+        CultureInfo.CurrentCulture = new CultureInfo("ru-RU"); 
 
         string groupName = "Ис-25-27б";
         Student[] group =
@@ -56,7 +51,7 @@ class Program
         AddScores(group[2], new[] { 100, 90 });
         AddScores(group[3], new[] { 60, 55, 70, 59 });
         AddScores(group[4], new[] { 85, 90, 78 });
-        AddScores(group[5], new int[0]);              // у Ли Виктора пока нет оценок
+        AddScores(group[5], new int[0]);              
         AddScores(group[6], new[] { 88, 92 });
         AddScores(group[7], new[] { 85, 85 });
 
